@@ -52,3 +52,10 @@ h2 { font-size: 2rem; line-height: 1.15; margin-bottom: .5em; }
   .shell { width: calc(100% - 32px); }
   .study { grid-template-columns: 1fr; }
 }
+
+.print-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  margin-block: 0;
+}
