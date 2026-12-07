@@ -1,0 +1,54 @@
+:root {
+  color-scheme: light;
+  --paper: #f5f3ed;
+  --ink: #283a30;
+  --muted: #526257;
+  --line: #c5cec1;
+  --surface: #e3e9df;
+  --serif: "Instrument Serif", Georgia, serif;
+  font: 16px/1.65 "DM Sans", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: inherit; text-underline-offset: .25em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #285d77; outline-offset: 4px; }
+.shell { width: min(100% - 48px, 1180px); margin-inline: auto; }
+.skip { position: absolute; top: -100px; left: 1rem; padding: .6rem; background: var(--paper); }
+.skip:focus { top: 1rem; }
+.site-header, .site-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 2rem;
+  padding-block: 1.3rem;
+}
+.site-header { border-bottom: 1px solid var(--line); }
+.site-footer { border-top: 1px solid var(--line); }
+.brand { font-weight: 700; text-decoration: none; }
+.breadcrumbs { display: flex; flex-wrap: wrap; gap: .8rem; margin-block: 2rem; font-size: .875rem; }
+.breadcrumbs span { color: var(--muted); }
+.breadcrumbs span::before { content: "/"; margin-right: .8rem; }
+.study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); }
+figure { margin: 0; align-self: start; background: var(--surface); padding: clamp(1.25rem, 5vw, 4rem); }
+figure a { display: block; text-align: center; font-size: .875rem; }
+figure img { display: block; width: 100%; height: auto; margin-bottom: 1rem; box-shadow: 8px 12px 20px #283a3026; }
+.region { margin-top: 0; font-weight: 600; color: var(--muted); }
+h1, h2 { font-family: var(--serif); font-weight: 400; }
+h1 { font-size: clamp(2.85rem, 5.5vw, 5.25rem); line-height: .98; margin: .2em 0 .4em; }
+h2 { font-size: 2rem; line-height: 1.15; margin-bottom: .5em; }
+.status { padding: 1rem; background: var(--surface); }
+.sizes { margin-block: 0 1.4rem; }
+.sizes div { display: grid; grid-template-columns: 2.3em 1fr 1.2fr; gap: .5rem; border-bottom: 1px solid var(--line); padding-block: .6rem; font-size: .9rem; }
+.sizes dt { font-weight: 700; }
+.sizes dd { margin: 0; }
+.related { border-top: 1px solid var(--line); margin-top: 3rem; padding-block: .5rem 2rem; }
+.related ul { padding-left: 1.25rem; }
+.related li + li { margin-top: .4rem; }
+
+@media (max-width: 720px) {
+  .shell { width: calc(100% - 32px); }
+  .study { grid-template-columns: 1fr; }
+}
