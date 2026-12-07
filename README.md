@@ -37,3 +37,8 @@ The site intentionally doesn't invent product prices, shipping promises, reviews
 ## Testing
 
 Check in a desktop and mobile browser. Confirm navigation, map previews, next/previous controls, the expand-view option, and deep-linking with `?map=skye`. Test keyboard navigation, reduced-motion settings and responsiveness.
+## Stripe checkout preview
+
+The island pages use Stripe-hosted Payment Links. To preview a configured sandbox link, open the relevant island page with `?checkout=test`. The site only reveals links configured for that island and size on `buy.stripe.com/test_…`. Each checkout must identify the map and size in Stripe. Public browsing continues to show the prelaunch print information.
+
+Before launch, confirm the print editions, UK shipping destinations and rates, returns policy, and VAT treatment. Configure the live Stripe account and use verified live prices and Payment Links. Fulfilment needs a server-side Stripe webhook receiver that verifies signatures and handles `checkout.session.completed` and `checkout.session.async_payment_succeeded`, checking paid status and deduplicating by Checkout Session ID. The GitHub Pages site does not receive payment events or fulfil orders.

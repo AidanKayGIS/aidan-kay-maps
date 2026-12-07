@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../studies.css">
+  <script type="module" src="../checkout.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Scottish island map prints", "item": "https://aidankaygis.github.io/aidan-kay-maps/"}, {"@type": "ListItem", "position": 2, "name": "Orkney Map Print Study", "item": "https://aidankaygis.github.io/aidan-kay-maps/maps/orkney/"}]}</script>
 </head>
 <body>
@@ -51,12 +52,17 @@
           </figure>
         </details>
       </div>
-      <div class="edition">
+      <div class="edition" data-checkout-map="orkney">
         <h2>Planned print sizes</h2>
         <dl class="sizes">
           <div><dt>A2</dt><dd>420 × 594 mm</dd><dd>£34.99 planned</dd></div>
           <div><dt>A1</dt><dd>594 × 841 mm</dd><dd>Price to be confirmed</dd></div>
         </dl>
+        <div class="test-checkout">
+          <p data-stripe-test-note hidden>Stripe test checkout. No payment will be charged and no print will be shipped.</p>
+          <a class="checkout-link" data-stripe-size="a2" hidden>Test Stripe checkout for A2</a>
+          <a class="checkout-link" data-stripe-size="a1" hidden>Test Stripe checkout for A1</a>
+        </div>
         <p class="print-links"><a href="../../#print-sizes">Compare A2 and A1</a></p>
         <div class="edition-details">
           <details>
