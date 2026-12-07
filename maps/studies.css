@@ -31,31 +31,82 @@ a:hover { text-decoration-thickness: 2px; }
 .breadcrumbs { display: flex; flex-wrap: wrap; gap: .8rem; margin-block: 2rem; font-size: .875rem; }
 .breadcrumbs span { color: var(--muted); }
 .breadcrumbs span::before { content: "/"; margin-right: .8rem; }
-.study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); }
-figure { margin: 0; align-self: start; background: var(--surface); padding: clamp(1.25rem, 5vw, 4rem); }
-figure a { display: block; text-align: center; font-size: .875rem; }
-figure img { display: block; width: 100%; height: auto; margin-bottom: 1rem; box-shadow: 8px 12px 20px #283a3026; }
-.region { margin-top: 0; font-weight: 600; color: var(--muted); }
+/* The introduction comes first in the reading order. The artwork spans both
+   text panels on wider displays. */
+.study {
+  display: grid;
+  grid-template-areas: "art intro" "art edition";
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(2rem, 6vw, 5rem);
+  row-gap: 1.25rem;
+  align-items: start;
+}
+.description { grid-area: intro; }
+.artwork-gallery { grid-area: art; }
+.edition { grid-area: edition; }
+.artwork-gallery figure { margin: 0; }
+.artwork-overview { background: var(--surface); padding: clamp(1.25rem, 4vw, 3rem); }
+.artwork-overview > a, .artwork-detail figure a { display: block; }
+.artwork-overview img, .artwork-detail img { display: block; width: 100%; height: auto; }
+.artwork-overview img { box-shadow: 6px 10px 24px #283a302b; }
+.artwork-overview figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+  margin-top: .9rem;
+  font-size: .85rem;
+}
+.artwork-detail img { aspect-ratio: 8 / 5; }
+.artwork-detail figcaption { color: var(--muted); padding-block: .5rem 1rem; font-size: .9rem; }
+.region { margin-top: 0; color: var(--muted); font-size: .9rem; }
 h1, h2 { font-family: var(--serif); font-weight: 400; }
-h1 { font-size: clamp(2.85rem, 5.5vw, 5.25rem); line-height: .98; margin: .2em 0 .4em; }
-h2 { font-size: 2rem; line-height: 1.15; margin-bottom: .5em; }
-.status { padding: 1rem; background: var(--surface); }
-.sizes { margin-block: 0 1.4rem; }
-.sizes div { display: grid; grid-template-columns: 2.3em 1fr 1.2fr; gap: .5rem; border-bottom: 1px solid var(--line); padding-block: .6rem; font-size: .9rem; }
+h1 { font-size: clamp(2.85rem, 5.5vw, 5.25rem); line-height: .98; margin: .18em 0 .35em; }
+h2 { font-size: 2rem; line-height: 1.15; margin: 0 0 .5em; }
+.description > p:not(.region) { max-width: 52ch; }
+.status { margin-bottom: 0; color: var(--muted); font-size: .875rem; }
+.sizes { margin-block: 0 .8rem; }
+.sizes div {
+  display: grid;
+  grid-template-columns: 2.3em minmax(7.5em, 1fr) minmax(0, 1.2fr);
+  gap: .5rem;
+  border-bottom: 1px solid var(--line);
+  padding-block: .6rem;
+  font-size: .9rem;
+}
 .sizes dt { font-weight: 700; }
 .sizes dd { margin: 0; }
-.related { border-top: 1px solid var(--line); margin-top: 3rem; padding-block: .5rem 2rem; }
-.related ul { padding-left: 1.25rem; }
-.related li + li { margin-top: .4rem; }
+.print-links { margin-block: 0 1rem; font-size: .9rem; }
+.edition-details details, .artwork-detail { border-bottom: 1px solid var(--line); }
+.edition-details details:first-child { border-top: 1px solid var(--line); }
+.edition-details summary, .artwork-detail summary {
+  cursor: pointer;
+  font-size: .95rem;
+  font-weight: 600;
+  padding-block: .75rem;
+}
+.edition-details p { margin: 0 0 1rem; font-size: .9rem; color: var(--muted); }
+.related { border-top: 1px solid var(--line); margin-top: 3rem; padding-block: 1.5rem 2rem; }
+.related ul { display: flex; flex-wrap: wrap; gap: .8rem 2rem; list-style: none; padding: 0; margin: 0; }
+.related a { display: flex; align-items: center; gap: .75rem; min-height: 64px; }
+.related img { display: block; width: 44px; height: auto; }
 
 @media (max-width: 720px) {
   .shell { width: calc(100% - 32px); }
-  .study { grid-template-columns: 1fr; }
+  .breadcrumbs { margin-block: 1.1rem; }
+  .study {
+    grid-template-areas: "intro" "art" "edition";
+    grid-template-columns: 1fr;
+    row-gap: 1.5rem;
+  }
 }
 
-.print-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem 1.25rem;
-  margin-block: 0;
+.brand-wordmark {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: .17em;
+  font-size: .9rem;
+  line-height: 1.2;
 }
+.brand-wordmark span { display: block; margin-top: 4px; font-size: .65rem; letter-spacing: .34em; }
