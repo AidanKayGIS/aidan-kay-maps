@@ -1,4 +1,4 @@
-# Aidan Kay Maps
+# The Map Drawer
 
 A small, static cartographic print studio website hosted on GitHub Pages.
 
