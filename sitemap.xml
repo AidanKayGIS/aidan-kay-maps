@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aidankaygis.github.io/aidan-kay-maps/</loc></url>
-  <url><loc>https://aidankaygis.github.io/aidan-kay-maps/maps/isle-of-skye/</loc></url>
-  <url><loc>https://aidankaygis.github.io/aidan-kay-maps/maps/isle-of-arran/</loc></url>
-  <url><loc>https://aidankaygis.github.io/aidan-kay-maps/maps/orkney/</loc></url>
-  <url><loc>https://aidankaygis.github.io/aidan-kay-maps/maps/lewis-and-harris/</loc></url>
-  <url><loc>https://aidankaygis.github.io/aidan-kay-maps/maps/shetland/</loc></url>
-  <url><loc>https://aidankaygis.github.io/aidan-kay-maps/maps/isle-of-islay/</loc></url>
+  <url><loc>https://aidankaygis.github.io/aidan-kay-maps/maps/isle-of-skye/</loc><image:image><image:loc>https://aidankaygis.github.io/aidan-kay-maps/maps/artwork/isle-of-skye.png</image:loc></image:image></url>
+  <url><loc>https://aidankaygis.github.io/aidan-kay-maps/maps/isle-of-arran/</loc><image:image><image:loc>https://aidankaygis.github.io/aidan-kay-maps/maps/artwork/isle-of-arran.png</image:loc></image:image></url>
+  <url><loc>https://aidankaygis.github.io/aidan-kay-maps/maps/orkney/</loc><image:image><image:loc>https://aidankaygis.github.io/aidan-kay-maps/maps/artwork/orkney.png</image:loc></image:image></url>
+  <url><loc>https://aidankaygis.github.io/aidan-kay-maps/maps/lewis-and-harris/</loc><image:image><image:loc>https://aidankaygis.github.io/aidan-kay-maps/maps/artwork/lewis-and-harris.png</image:loc></image:image></url>
+  <url><loc>https://aidankaygis.github.io/aidan-kay-maps/maps/shetland/</loc><image:image><image:loc>https://aidankaygis.github.io/aidan-kay-maps/maps/artwork/shetland.png</image:loc></image:image></url>
+  <url><loc>https://aidankaygis.github.io/aidan-kay-maps/maps/isle-of-islay/</loc><image:image><image:loc>https://aidankaygis.github.io/aidan-kay-maps/maps/artwork/isle-of-islay.png</image:loc></image:image></url>
   <url><loc>https://aidankaygis.github.io/aidan-kay-maps/studio.html</loc></url>
+  <url><loc>https://aidankaygis.github.io/aidan-kay-maps/scottish-island-coastlines/</loc></url>
 </urlset>
