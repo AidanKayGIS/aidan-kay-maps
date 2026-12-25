@@ -3,7 +3,7 @@ const tiles = [...document.querySelectorAll('.tile')];
 const tabs = [...document.querySelectorAll('.tabs a')];
 const search = document.querySelector('input[type=search]');
 const collection = byId('collection');
-const groups = {'#national-parks':'parks','#islands':'isles','#landscapes':'land'};
+const groups = {'#national-parks':'parks','#islands':'isles'};
 function filter() {
   const hash = location.hash;
   const group = groups[hash];
@@ -37,7 +37,8 @@ document.querySelectorAll('a[href*="#"]').forEach(link => {
   });
 });
 const params = new URLSearchParams(location.search);
-const match = key => tiles.find(tile => tile.dataset.key === key);
+const maps = tiles.filter(tile => tile.dataset.group === 'isles');
+const match = key => maps.find(tile => tile.dataset.key === key);
 const shared = match(params.get('map'));
 if (shared) location.replace(shared.href);
 const remember = byId('remember');
@@ -45,7 +46,7 @@ const choice = byId('choice');
 const storageKey = 'akm-room-island';
 let saved;
 try {saved = match(localStorage.getItem(storageKey));} catch {}
-let current = match(params.get('wall')) || saved || tiles[0];
+let current = match(params.get('wall')) || saved || maps[0];
 remember.checked = !!saved && current === saved;
 function save() {
   try {
@@ -75,7 +76,7 @@ function change(tile) {
 remember.onchange=save;
 choice.onchange=()=>change(match(choice.value));
 for (const [id,step] of [['prev',-1],['next',1]]) {
-  byId(id).onclick=()=>change(tiles[(tiles.indexOf(current)+step+tiles.length)%tiles.length]);
+  byId(id).onclick=()=>change(maps[(maps.indexOf(current)+step+maps.length)%maps.length]);
 }
 display(current);
 navigate();
