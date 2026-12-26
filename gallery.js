@@ -57,8 +57,12 @@ function save() {
     remember.parentElement.append(' Storage unavailable.');
   }
 }
+const preview = document.createElement('a');
+preview.textContent = 'Preview checkout →';
+choice.parentElement.closest('section').append(preview);
 function display(tile) {
   current = tile;
+  preview.href = './checkout.html?print='+tile.href.split('/').filter(Boolean).pop();
   const frame = byId('frame');
   const art = tile.querySelector('.mount').firstElementChild.cloneNode(true);
   const image = art.querySelector('img') || art;
