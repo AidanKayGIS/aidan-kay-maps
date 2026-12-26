@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Checkout preview | The Map Drawer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcfaf4;color:#003b2a;font:16px/1.45 Arial,sans-serif}header,main,footer{width:min(1080px,90%);margin:auto}header,footer,.row,.line,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:22px 0;border-bottom:1px solid #bcc9bf}.brand,h1,h2,h3,strong{font:normal 30px Georgia;letter-spacing:-.045em;margin:0}.brand{text-decoration:none}.brand span{display:flex;justify-content:center;overflow:hidden;width:46px;height:40px}.brand img{flex:none;width:156%;object-fit:cover}a{color:inherit;text-underline-offset:4px}main{display:grid;grid-template-columns:1.15fr 1fr;gap:8%;padding:42px 0 54px}h1{font-size:clamp(44px,5vw,66px)}h2{margin-bottom:20px}h3{font-size:24px}p{margin:8px 0 22px}small,footer,.note{font-size:14px;color:#456258}.tag{display:flex;gap:9px;align-items:center;font:bold 11px Arial;letter-spacing:2px;text-transform:uppercase}.tag:before{content:"";width:9px;height:9px;background:#fc501c;border-radius:50%}
+aside{grid-column:2;grid-row:1/3;background:#e9eee5;padding:clamp(20px,3vw,38px);align-self:start;border-radius:6px}.intro{grid-area:1/1}.details{grid-area:2/1}main{row-gap:8px}label{display:block;font-size:14px;margin-bottom:15px}input,select,button{font:inherit;color:inherit;border:1px solid #94a89e;border-radius:5px;background:white;padding:12px}input,select{display:block;width:100%;margin-top:5px;font-size:16px}button,select{cursor:pointer}button:hover{filter:brightness(.92)}:focus-visible{outline:3px solid #dc570e;outline-offset:2px}.row>*{flex:1;min-width:0}.line{margin:12px 0}.print{width:38%;box-shadow:1px 5px 13px #17302226}.product{display:flex;gap:22px;align-items:center;margin:24px 0}.product select{background:transparent;padding:8px;max-width:100%}.product div{min-width:0}.qty{display:inline-flex;border:1px solid #94a89e;border-radius:5px;align-items:center}.qty button{border:0;background:transparent;width:39px;font-size:21px;padding:6px}.qty output{min-width:28px;text-align:center}button:disabled{opacity:.45;cursor:default}hr{border:0;border-top:1px solid #b8c6ba;margin:22px 0}.cta{background:#003b2a;color:white;width:100%;padding:16px;margin-top:10px;font-weight:bold}.edit{padding:6px;background:none;border:none;text-decoration:underline}address{white-space:pre-line;overflow-wrap:anywhere;font-style:normal}footer{border-top:1px solid #bcc9bf;padding:23px 0;flex-wrap:wrap}
+@media(max-width:760px){main{display:block;padding:24px 0}aside{margin-bottom:26px}.brand{font-size:22px;gap:4px}.brand span{width:32px;height:29px}header{font-size:13px}.product{gap:15px}.product select{font-size:15px}header{padding:16px 0}.row{gap:9px}}
+</style>
+<header><a class="brand" href="./"><span><img src="mark.webp" alt=""></span>The Map Drawer</a><a href="./#islands">← All prints</a></header>
+<main>
+<div class="intro"><div class="tag">Guest checkout · Preview</div><h1>Checkout</h1><p class="note">Try it with sample details. Orders and payments are closed while the prints are in development.</p></div>
+<aside><h2>Your print</h2>
+<div class="product"><img class="print" id="art" alt="Selected island print" width="800" style="height:auto" src="maps/artwork/isle-of-skye.png"><div>
+<label>Island<select id="island"><option value="isle-of-skye">Isle of Skye</option><option value="isle-of-arran">Isle of Arran</option><option value="lewis-and-harris">Lewis and Harris</option><option value="orkney">Orkney</option><option value="isle-of-islay">Isle of Islay</option><option value="shetland">Shetland</option></select></label>
+<small>A2 · 42 × 59.4 cm<br>Unframed · £34.99 each</small></div></div>
+<div class="line">Quantity <div class="qty"><button id="minus" aria-label="Decrease quantity">−</button><output id="count">1</output><button id="plus" aria-label="Increase quantity">+</button></div></div>
+<hr><div class="line">Prints <span id="sub"></span></div><div class="line">UK delivery <span>To be confirmed</span></div><hr>
+<div class="line"><h3>Subtotal</h3><strong id="total" aria-live="polite"></strong></div><small>GBP · Excludes delivery</small></aside>
+<div class="details"><form id="guest" autocomplete="off">
+<h2>Contact</h2><label>Email address<input type="email" required id="email" placeholder="alex@example.com"></label>
+<h2>Delivery address</h2>
+<label>Full name<input required pattern=".*\S.*" id="person"></label>
+<label>House number and street<input required pattern=".*\S.*" id="street"></label>
+<label>Flat, suite or building (optional)<input id="flat"></label>
+<div class="row"><label>Town or city<input required pattern=".*\S.*" id="town"></label><label>Postcode<input required id="postcode" placeholder="IV51 9AA" pattern="[A-Za-z]{1,2}[0-9][A-Za-z0-9]? *[0-9][A-Za-z]{2}" title="Enter a UK postcode such as IV51 9AA"></label></div>
+<div class="line">Country <b>United Kingdom</b></div>
+<button class="cta">Review order →</button></form>
+<section id="review" hidden><div class="line"><h2 tabindex="-1" id="heading">Review order</h2><button class="edit" id="edit">Edit details</button></div><address id="summary"></address><hr><h3>Payment</h3><p>Payment is unavailable during this preview. No order has been placed.</p><button class="cta" id="reset">Clear details and start again</button></section></div>
+</main><footer><span>© The Map Drawer</span><a href="studio.html#privacy">Privacy</a><a href="studio.html#returns">Returns</a><a href="studio.html#terms">Terms</a></footer>
+<script>
+const el=id=>document.getElementById(id), island=el('island'), form=el('guest');
+let quantity=1;
+const key=new URLSearchParams(location.search).get('print');
+if([...island.options].some(o=>o.value===key)) island.value=key;
+function refresh(){
+ el('art').src='maps/artwork/'+island.value+'.png';
+ el('count').textContent=quantity;
+ el('minus').disabled=quantity<=1;
+ el('plus').disabled=quantity>=99;
+ el('sub').textContent=el('total').textContent='£'+(3499*quantity/100).toFixed(2);
+}
+island.onchange=refresh;
+el('plus').onclick=()=>{quantity++;refresh()};
+el('minus').onclick=()=>{quantity--;refresh()};
+refresh();
+form.onsubmit=e=>{
+ e.preventDefault();
+ el('summary').textContent=['email','person','street','flat','town','postcode'].map(id=>el(id).value.trim()).filter(Boolean).join('\n')+'\nUnited Kingdom';
+ form.hidden=true;el('review').hidden=false;el('heading').focus();
+};
+el('edit').onclick=()=>{form.hidden=false;el('review').hidden=true;el('summary').textContent='';el('email').focus()};
+el('reset').onclick=()=>{form.reset();quantity=1;refresh();el('edit').click()};
+</script></html>
