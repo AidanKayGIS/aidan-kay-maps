@@ -68,4 +68,31 @@ form.onsubmit=e=>{
 };
 el('edit').onclick=()=>{form.hidden=false;el('review').hidden=true;el('summary').textContent='';el('email').focus()};
 el('reset').onclick=()=>{form.reset();document.querySelectorAll("#configuration input").forEach(input=>input.checked=input.defaultChecked);quantity=1;refresh();el('edit').click()};
+
+// Only expose the rehearsal via the explicit test URL.
+if(new URLSearchParams(location.search).get('stripe')==='test'){
+ const links=[
+  "https://buy.stripe.com/test_5kQdR1cAn4Wg0PM7SIco000",
+  "https://buy.stripe.com/test_6oU5kv7g34Wg5620qgco001",
+  "https://buy.stripe.com/test_5kQ28jcAn74o6a6dd2co004",
+  "https://buy.stripe.com/test_8x2aEP43R74o5624Gwco002",
+  "https://buy.stripe.com/test_8x2aEP9ob0G08ie3Csco003",
+  "https://buy.stripe.com/test_5kQeV5gQD74o6a64Gwco005"
+];
+ document.querySelector('.tag').textContent='Stripe sandbox · Test only';
+ document.querySelector('.note').textContent='Use fictional details and a Stripe test card. No charge or dispatch.';
+ document.querySelector('.details').innerHTML='<h2>Test your checkout</h2><p>Choose a size and frame here. Select your island, paper finish and quantity on Stripe. UK addresses only. Delivery charges are excluded from this test.</p><button type="button" class="cta" id="stripeTest">Continue to Stripe test</button>';
+ document.querySelector('.qty').parentElement.remove();
+ island.parentElement.remove();
+ el('art').remove();
+ document.querySelector('[name=Finish]').closest('fieldset').remove();
+ el('configuration').onchange=()=>{
+  const size=selected('Size'),frame=selected('Frame'),extra=size?3000:2000;
+  el('fee1').textContent=el('fee2').textContent='+'+money(extra);
+  el('description').textContent=(size?'A1':'A2')+' · '+['Unframed','Natural oak frame','Black frame'][frame];
+  el('unit').textContent=el('sub').textContent=el('total').textContent=money((size?4999:3499)+(frame?extra:0));
+ };
+ el('configuration').onchange();
+ el('stripeTest').onclick=()=>location.assign(links[3*selected('Size')+selected('Frame')]);
+}
 </script></html>
