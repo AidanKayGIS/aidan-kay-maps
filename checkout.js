@@ -36,7 +36,13 @@ function refresh(){
  el('plus').disabled=quantity>=99;
  el('sub').textContent=el('total').textContent=money(price*quantity);
 }
-island.onchange=refresh;
+island.onchange=()=>{
+ refresh();
+ const url=new URL(location.href);
+ url.searchParams.set('print',island.value);
+ try { history.replaceState(history.state,'',url.href); }
+ catch { /* The controls still work when history changes are restricted. */ }
+};
 el('plus').onclick=()=>{quantity=Math.min(99,quantity+1);refresh()};
 el('minus').onclick=()=>{quantity=Math.max(1,quantity-1);refresh()};
 refresh();

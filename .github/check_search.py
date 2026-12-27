@@ -75,7 +75,7 @@ for row in rows:
     study=Path('maps',path.stem,'index.html').read_text()
     assert '% of the map panel' not in study
     for source in (study, comparison, Path('index.html').read_text()):
-        assert f'checkout.html?print={path.stem}"' in source
+        assert f'checkout.html?v=2&amp;print={path.stem}"' in source
 print(f'{len(titles)} canonical pages and {len(rows)} measurements verified.')
 
 # Empty-state messages should only appear in response to an unsuccessful search.
