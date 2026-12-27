@@ -15,3 +15,22 @@ footer{gap:14px}
 main>*,.line>*,.options>*{min-width:0}
 .line{flex-wrap:wrap}
 @media(max-width:480px){header,.product{flex-wrap:wrap}.example{overflow-wrap:anywhere}.line h3{font-size:1.45rem}.brand{font-size:21px}}
+
+main{grid-template-rows:auto;align-items:start;column-gap:5%}
+aside{grid-row:1}
+.intro{position:sticky;top:18px;text-align:center}
+.tag{justify-content:center;margin-bottom:12px}
+h1{font-size:clamp(32px,3.5vw,48px)}
+#art{display:block;width:min(82%,43vh);margin:20px auto}
+.product{display:block;margin:12px 0}
+.product select{background:white}
+.details{margin-top:10px}
+#review{border-top:1px solid #b8c6ba;margin-top:20px;padding-top:12px}
+#review h2{margin:0}
+#heading:focus{outline-offset:3px}
+@media(max-width:760px){
+.intro{position:static;margin-bottom:18px}
+#art{width:min(46%,180px);margin:12px auto}
+.note{margin-bottom:10px}
+aside{padding:16px}
+}

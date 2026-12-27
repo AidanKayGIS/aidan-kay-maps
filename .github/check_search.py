@@ -71,8 +71,11 @@ for row in rows:
     path=Path(row['artwork_url'].removeprefix(BASE))
     assert sha256(path.read_bytes()).hexdigest()==row['artwork_sha256'],f'Remeasure changed artwork: {path}'
     ratio=format(100*int(row['silhouette_pixels'])/int(row['map_panel_pixels']),'.1f')
-    assert ratio==row['coverage_percent'] and ratio+'%' in comparison
-    assert ratio+'% of the map panel' in Path('maps',path.stem,'index.html').read_text()
+    assert ratio==row['coverage_percent'] and ratio+'%' not in comparison
+    study=Path('maps',path.stem,'index.html').read_text()
+    assert '% of the map panel' not in study
+    for source in (study, comparison, Path('index.html').read_text()):
+        assert f'checkout.html?print={path.stem}"' in source
 print(f'{len(titles)} canonical pages and {len(rows)} measurements verified.')
 
 # Empty-state messages should only appear in response to an unsuccessful search.

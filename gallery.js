@@ -58,7 +58,7 @@ const match = key => maps.find(tile => tile.dataset.key === key);
 const shared = match(params.get('map'));
 if (shared) {
   const target = new URL(shared.href);
-  if (target.origin === location.origin && target.pathname.startsWith(new URL('./maps/',location.href).pathname)) location.replace(target.href);
+  if (target.origin === location.origin && target.pathname === new URL('./checkout.html',location.href).pathname) location.replace(target.href);
 }
 const remember = byId('remember');
 const choice = byId('choice');
@@ -87,7 +87,7 @@ const preview = byId('preview');
 const wallImage=byId('frame').querySelector('img');
 function display(tile) {
   current = tile;
-  preview.href = './checkout.html?print='+tile.href.split('/').filter(Boolean).pop();
+  preview.href = tile.href;
   const frame = byId('frame');
   const image = tile.querySelector('.mount img');
   if (wallImage.src !== image.src) wallImage.src = image.src;

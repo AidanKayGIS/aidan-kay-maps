@@ -3,7 +3,7 @@
 // Header-level frame restrictions must also be configured on a future shop host.
 if (window.top !== window.self) {
   const direct = document.createElement('a');
-  direct.href = './checkout.html';
+  direct.href = location.href;
   direct.target = '_blank';
   direct.rel = 'noopener noreferrer';
   direct.textContent = 'Open the checkout preview on The Map Drawer';
@@ -28,6 +28,8 @@ function refresh(){
  el('spec').textContent=quantity+' × '+island.selectedOptions[0].text+' · '+description+' · '+money(price*quantity)+' before delivery';
  const imagePath='maps/artwork/'+island.value+'.png';
  if (el('art').getAttribute('src')!==imagePath) el('art').src=imagePath;
+ el('title').textContent=island.selectedOptions[0].text+' map print';
+ el('study').href='maps/'+island.value+'/';
  el('art').alt=island.selectedOptions[0].text+' print preview';
  el('count').textContent=quantity;
  el('minus').disabled=quantity<=1;
@@ -40,11 +42,10 @@ el('minus').onclick=()=>{quantity=Math.max(1,quantity-1);refresh()};
 refresh();
 el('reviewButton').disabled=false;
 el('reviewButton').onclick=()=>{
- el('summary').replaceChildren(...Array.from(el('example').childNodes,node=>node.cloneNode(true)));
  form.hidden=true;el('review').hidden=false;el('heading').focus();
 };
-el('edit').onclick=()=>{form.hidden=false;el('review').hidden=true;el('summary').textContent='';el('reviewButton').focus()};
-el('reset').onclick=()=>{island.selectedIndex=0;document.querySelectorAll("#configuration input").forEach(input=>input.checked=input.defaultChecked);quantity=1;refresh();el('edit').click()};
+el('edit').onclick=()=>{form.hidden=false;el('review').hidden=true;el('reviewButton').focus()};
+el('reset').onclick=()=>{document.querySelectorAll("#configuration input").forEach(input=>input.checked=input.defaultChecked);quantity=1;refresh();el('edit').click()};
 
 // Only expose the rehearsal via the explicit test URL.
 if(new URLSearchParams(location.search).get('stripe')==='test'){
@@ -62,6 +63,8 @@ if(new URLSearchParams(location.search).get('stripe')==='test'){
  document.querySelector('.qty').parentElement.remove();
  island.parentElement.remove();
  el('art').remove();
+ el('study').remove();
+ el('title').textContent='Test checkout';
  document.querySelector('[name=Finish]').closest('fieldset').remove();
  el('configuration').onchange=()=>{
   const size=selected('Size'),frame=selected('Frame'),extra=size?3000:2000;
@@ -76,6 +79,7 @@ if(new URLSearchParams(location.search).get('stripe')==='test'){
  };
 }
 
+el('visual').hidden=false;
 el('options').hidden=false;
 document.querySelector('.details').hidden=false;
 el('no-script').hidden=true;
