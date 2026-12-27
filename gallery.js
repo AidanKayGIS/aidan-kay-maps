@@ -57,6 +57,12 @@ function save() {
     remember.parentElement.append(' Storage unavailable.');
   }
 }
+function syncChoice(){
+ try { remember.checked = localStorage.getItem(storageKey) === current.dataset.key; }
+ catch { remember.checked=false; }
+}
+window.addEventListener('pageshow',syncChoice);
+window.addEventListener('storage',syncChoice);
 const preview = document.createElement('a');
 preview.textContent = 'Preview checkout →';
 choice.parentElement.closest('section').append(preview);
@@ -74,7 +80,7 @@ function display(tile) {
 }
 function change(tile) {
   display(tile);
-  if (remember.checked) save();
+  if (remember.checked) save(); else syncChoice();
   if (params.has('wall')) history.replaceState(null,'',location.pathname+location.hash);
 }
 remember.onchange=save;
