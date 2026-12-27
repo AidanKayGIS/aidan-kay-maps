@@ -1,0 +1,7 @@
+study,map_panel_pixels,silhouette_pixels,coverage_percent,outline_width_px,outline_height_px,artwork_url,artwork_sha256
+Lewis and Harris,490428,88366,18.0,365,545,https://aidankaygis.github.io/aidan-kay-maps/maps/artwork/lewis-and-harris.png,4a6308e7114c8dd2d19510717c14428db00430ba675103c85d7063e7ccd764af
+Isle of Arran,490428,78149,15.9,271,430,https://aidankaygis.github.io/aidan-kay-maps/maps/artwork/isle-of-arran.png,aa34d2f21b8ccd9c8b466e54555d2bc2d69051319fd4b5a67b0c40f34cade21b
+Isle of Skye,490428,75735,15.4,451,505,https://aidankaygis.github.io/aidan-kay-maps/maps/artwork/isle-of-skye.png,4f3b2fd634019d8b76717ef76dbb189637292832fba82e3da0efde276388c928
+Isle of Islay,490428,69935,14.3,333,418,https://aidankaygis.github.io/aidan-kay-maps/maps/artwork/isle-of-islay.png,ee4f05e3fbbf7b1e947286c2b78bcb81c81eab7d2995d3c5ce7b84505bce628c
+Orkney,490428,55987,11.4,419,550,https://aidankaygis.github.io/aidan-kay-maps/maps/artwork/orkney.png,40ddaec33c5e03244a7a1acc0bdb420c77e9bbb64dffe128d346471d6e9d80c6
+Shetland,490428,26147,5.3,210,569,https://aidankaygis.github.io/aidan-kay-maps/maps/artwork/shetland.png,e8fc2a58a005d3429184f929bf34951001e323e798ea098a9b2161614398acf3

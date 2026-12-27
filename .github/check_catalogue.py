@@ -40,6 +40,9 @@ for url,page in pages.items():
         if not target.startswith(base): continue
         dest=target.split('#')[0].split('?')[0]
         if dest.endswith('.png'): continue
+        if dest==base+'island-print-measurements.csv':
+            assert Path('island-print-measurements.csv').is_file()
+            continue
         assert dest in pages, (url,target)
         anchor=urlsplit(target).fragment
         assert not anchor or anchor in pages[dest].ids, (url,anchor)
