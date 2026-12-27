@@ -28,7 +28,7 @@ function filter() {
     if (visible) count++;
   }
   byId('empty').hidden = count>0;
-  byId('result-count').textContent = searching && term && count ? count+(count===1?' result':' results') : '';
+  byId('result-count').textContent = searching && term ? (count ? count+(count===1?' result':' results') : 'No prints match your search. Try another place.') : '';
 }
 function navigate() {
   filter();

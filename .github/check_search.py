@@ -74,3 +74,6 @@ for row in rows:
     assert ratio==row['coverage_percent'] and ratio+'%' in comparison
     assert ratio+'% of the map panel' in Path('maps',path.stem,'index.html').read_text()
 print(f'{len(titles)} canonical pages and {len(rows)} measurements verified.')
+
+# Empty-state messages should only appear in response to an unsuccessful search.
+assert 'no prints found' not in Path('index.html').read_text().lower()
