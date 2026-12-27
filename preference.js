@@ -1,3 +1,4 @@
+'use strict';
 const names = {"skye":"Isle of Skye","arran":"Isle of Arran","lewis-harris":"Lewis and Harris","orkney":"Orkney","islay":"Isle of Islay","shetland":"Shetland"};
 const label=document.querySelector('#status'), forget=document.querySelector('#forget');
 function refreshChoice(clear=false){

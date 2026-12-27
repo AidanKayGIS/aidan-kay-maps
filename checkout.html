@@ -1,17 +1,16 @@
 <!doctype html>
-<html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<html lang="en-GB"><head><meta charset="utf-8"><!-- protection -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; connect-src 'none'; worker-src 'none'; img-src https://aidankaygis.github.io/aidan-kay-maps/; style-src https://aidankaygis.github.io/aidan-kay-maps/checkout.css; script-src https://aidankaygis.github.io/aidan-kay-maps/checkout.js; script-src-attr 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<!-- /protection -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Checkout preview | The Map Drawer</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#fcfaf4;color:#003b2a;font:16px/1.45 Arial,sans-serif}header,main,footer{width:min(1080px,90%);margin:auto}header,footer,.row,.line,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:22px 0;border-bottom:1px solid #bcc9bf}.brand,h1,h2,h3,strong{font:normal 30px Georgia;letter-spacing:-.045em;margin:0}.brand{text-decoration:none}.brand span{display:flex;justify-content:center;overflow:hidden;width:46px;height:40px}.brand img{flex:none;width:156%;object-fit:cover}a{color:inherit;text-underline-offset:4px}main{display:grid;grid-template-columns:1.15fr 1fr;gap:8%;padding:42px 0 54px}h1{font-size:clamp(44px,5vw,66px)}h2{margin-bottom:20px}h3{font-size:24px}p{margin:8px 0 22px}small,footer,.note{font-size:14px;color:#456258}.tag{display:flex;gap:9px;align-items:center;font:bold 11px Arial;letter-spacing:2px;text-transform:uppercase}.tag:before{content:"";width:9px;height:9px;background:#fc501c;border-radius:50%}
-aside{grid-column:2;grid-row:1/3;background:#e9eee5;padding:clamp(20px,3vw,38px);align-self:start;border-radius:6px}.intro{grid-area:1/1}.details{grid-area:2/1}main{row-gap:8px}label{display:block;font-size:14px;margin-bottom:15px}input,select,button{font:inherit;color:inherit;border:1px solid #94a89e;border-radius:5px;background:white;padding:12px}input,select{display:block;width:100%;margin-top:5px;font-size:16px}button,select{cursor:pointer}button:hover{filter:brightness(.92)}:focus-visible{outline:3px solid #dc570e;outline-offset:2px}.row>*{flex:1;min-width:0}.line{margin:12px 0}.print{width:38%;box-shadow:1px 5px 13px #17302226}.product{display:flex;gap:22px;align-items:center;margin:24px 0}.product select{background:transparent;padding:8px;max-width:100%}.product div{min-width:0}.qty{display:inline-flex;border:1px solid #94a89e;border-radius:5px;align-items:center}.qty button{border:0;background:transparent;width:39px;font-size:21px;padding:6px}.qty output{min-width:28px;text-align:center}button:disabled{opacity:.45;cursor:default}hr{border:0;border-top:1px solid #b8c6ba;margin:22px 0}.cta{background:#003b2a;color:white;width:100%;padding:16px;margin-top:10px;font-weight:bold}.edit{padding:6px;background:none;border:none;text-decoration:underline}address{white-space:pre-line;overflow-wrap:anywhere;font-style:normal}footer{border-top:1px solid #bcc9bf;padding:23px 0;flex-wrap:wrap}
-@media(max-width:760px){main{display:block;padding:24px 0}aside{margin-bottom:26px}.brand{font-size:22px;gap:4px}.brand span{width:32px;height:29px}header{font-size:13px}.product{gap:15px}.product select{font-size:15px}header{padding:16px 0}.row{gap:9px}}
-fieldset{border:0;padding:0;margin:0 0 17px;min-width:0}legend{padding:0;margin-bottom:6px;font-size:14px}.options{display:flex;gap:7px}.options label{position:relative;flex:1;margin:0;cursor:pointer}.options input{position:absolute;opacity:0;width:1px;height:1px}.options span{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fafbf7;border:1px solid #aabbb1;border-radius:5px;padding:9px 2px;height:100%;font-size:14px}.options input:checked+span{background:#fff;border-color:#003b2a;box-shadow:inset 0 0 0 1px #003b2a;font-weight:bold}.options input:focus-visible+span{outline:3px solid #dc570e;outline-offset:2px}.options small{font-size:12px;font-weight:400}.options i{width:28px;height:8px;border-radius:2px;margin:3px 0 6px}.oak{background:repeating-linear-gradient(4deg,#c69861,#e1ba88 3px,#d4a976 4px)}.black{background:#21211f}.plain{border:1px dashed #789084}.print{box-sizing:border-box}.print[data-frame="1"]{border:7px solid #caa16f}.print[data-frame="2"]{border:7px solid #232321}aside{min-width:0}.product select{width:100%}#spec{font-weight:bold}#unit{display:block;font-size:19px;margin-top:4px}
-footer a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px}</style>
+<link rel="stylesheet" href="checkout.css?v=2d2669a2ade40502" integrity="sha384-LSZpoq3kBQKBHRxpBplIq2yD4WGCQ0NxnM1DSoQqljVsVnR4frtsIXMCo8uyOBck"></head><body>
 <header><a class="brand" href="./"><span><img src="mark.webp" alt=""></span>The Map Drawer</a><a href="./#islands">← All prints</a></header>
 <main>
-<div class="intro"><div class="tag">Guest checkout · Preview</div><h1>Checkout</h1><p class="note">Use fictional details only. Orders and payments are closed while the prints are in development.</p></div>
+<div class="intro"><div class="tag">Guest checkout · Preview</div><h1>Checkout</h1><p class="note">This demonstration uses a fictional customer. Orders and payments are closed while the prints are in development.</p></div>
 <aside><h2>Your print</h2>
-<div class="product"><img class="print" id="art" alt="Selected island print" width="800" style="height:auto" src="maps/artwork/isle-of-skye.png"><div>
+<div class="product"><img class="print" id="art" alt="Selected island print" width="800" src="maps/artwork/isle-of-skye.png"><div>
 <label>Island<select id="island"><option value="isle-of-skye">Isle of Skye</option><option value="isle-of-arran">Isle of Arran</option><option value="lewis-and-harris">Lewis and Harris</option><option value="orkney">Orkney</option><option value="isle-of-islay">Isle of Islay</option><option value="shetland">Shetland</option></select></label>
 <small id="description"></small><b id="unit"></b></div></div>
 <div id="configuration">
@@ -22,77 +21,14 @@ footer a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid cu
 <div class="line">Quantity <div class="qty"><button id="minus" aria-label="Decrease quantity">−</button><output id="count">1</output><button id="plus" aria-label="Increase quantity">+</button></div></div>
 <hr><div class="line">Prints <span id="sub"></span></div><div class="line">UK delivery <span>To be confirmed</span></div><hr>
 <div class="line"><h3>Subtotal</h3><strong id="total" aria-live="polite"></strong></div><small>GBP · Excludes delivery</small></aside>
-<div class="details"><form id="guest" autocomplete="off">
-<p>Details stay on this page for review. <a href="privacy.html">Privacy policy</a></p><h2>Contact</h2><label>Email address<input type="email" required id="email" placeholder="alex@example.com"></label>
-<h2>Delivery address</h2>
-<label>Full name<input required pattern=".*\S.*" id="person"></label>
-<label>House number and street<input required pattern=".*\S.*" id="street"></label>
-<label>Flat, suite or building (optional)<input id="flat"></label>
-<div class="row"><label>Town or city<input required pattern=".*\S.*" id="town"></label><label>Postcode<input required id="postcode" placeholder="IV51 9AA" pattern="[A-Za-z]{1,2}[0-9][A-Za-z0-9]? *[0-9][A-Za-z]{2}" title="Enter a UK postcode such as IV51 9AA"></label></div>
-<div class="line">Country <b>United Kingdom</b></div>
-<button class="cta">Review order →</button></form>
-<section id="review" hidden><div class="line"><h2 tabindex="-1" id="heading">Review order</h2><button class="edit" id="edit">Edit details</button></div><p id="spec"></p><address id="summary"></address><hr><h3>Payment</h3><p>Payment is unavailable during this preview. No order has been placed.</p><button class="cta" id="reset">Clear details and start again</button></section></div>
-</main><footer style="flex-wrap:wrap;gap:14px"><span>© The Map Drawer</span><a href="https://www.instagram.com/the_map_drawer/">Instagram ↗</a><a href="help.html">Help & sizes</a> <a href="delivery.html">Delivery & returns</a> <a href="help.html#access">Accessibility</a> <a href="help.html#contact">Contact</a> <a href="privacy.html">Privacy policy</a> <a href="cookies.html">Cookies & preferences</a> <a href="terms.html">Terms of use</a></footer>
-<script>
-const el=id=>document.getElementById(id), island=el('island'), form=el('guest');
-let quantity=1;
-const key=new URLSearchParams(location.search).get('print');
-if([...island.options].some(o=>o.value===key)) island.value=key;
-const selected=name=>Number(document.querySelector('input[name="'+name+'"]:checked').value);
-const money=pence=>'£'+(pence/100).toFixed(2);
-el('configuration').onchange=refresh;
-function refresh(){
- const size=selected('Size'),frame=selected('Frame'),finish=selected('Finish');
- const extra=size?3000:2000;
- const price=(size?4999:3499)+(frame?extra:0);
- const description=[size?'A1':'A2',['Unframed','Natural oak frame','Black frame'][frame],finish?'Gloss':'Matt'].join(' · ');
- el('fee1').textContent=el('fee2').textContent='+'+money(extra);
- el('description').textContent=description;
- el('unit').textContent=money(price)+' each';
- el('art').dataset.frame=frame;
- el('spec').textContent=quantity+' × '+island.selectedOptions[0].text+' · '+description+' · '+money(price*quantity)+' before delivery';
- el('art').src='maps/artwork/'+island.value+'.png';
- el('count').textContent=quantity;
- el('minus').disabled=quantity<=1;
- el('plus').disabled=quantity>=99;
- el('sub').textContent=el('total').textContent=money(price*quantity);
-}
-island.onchange=refresh;
-el('plus').onclick=()=>{quantity++;refresh()};
-el('minus').onclick=()=>{quantity--;refresh()};
-refresh();
-form.onsubmit=e=>{
- e.preventDefault();
- el('summary').textContent=['email','person','street','flat','town','postcode'].map(id=>el(id).value.trim()).filter(Boolean).join('\n')+'\nUnited Kingdom';
- form.hidden=true;el('review').hidden=false;el('heading').focus();
-};
-el('edit').onclick=()=>{form.hidden=false;el('review').hidden=true;el('summary').textContent='';el('email').focus()};
-el('reset').onclick=()=>{form.reset();document.querySelectorAll("#configuration input").forEach(input=>input.checked=input.defaultChecked);quantity=1;refresh();el('edit').click()};
-
-// Only expose the rehearsal via the explicit test URL.
-if(new URLSearchParams(location.search).get('stripe')==='test'){
- const links=[
-  "https://buy.stripe.com/test_5kQdR1cAn4Wg0PM7SIco000",
-  "https://buy.stripe.com/test_6oU5kv7g34Wg5620qgco001",
-  "https://buy.stripe.com/test_5kQ28jcAn74o6a6dd2co004",
-  "https://buy.stripe.com/test_8x2aEP43R74o5624Gwco002",
-  "https://buy.stripe.com/test_8x2aEP9ob0G08ie3Csco003",
-  "https://buy.stripe.com/test_5kQeV5gQD74o6a64Gwco005"
-];
- document.querySelector('.tag').textContent='Stripe sandbox · Test only';
- document.querySelector('.note').textContent='Use fictional details and a Stripe test card. No charge or dispatch.';
- document.querySelector('.details').innerHTML='<h2>Test your checkout</h2><p>Choose a size and frame here. Select your island, paper finish and quantity on Stripe. UK addresses only. Delivery charges are excluded from this test.</p><button type="button" class="cta" id="stripeTest">Continue to Stripe test</button>';
- document.querySelector('.qty').parentElement.remove();
- island.parentElement.remove();
- el('art').remove();
- document.querySelector('[name=Finish]').closest('fieldset').remove();
- el('configuration').onchange=()=>{
-  const size=selected('Size'),frame=selected('Frame'),extra=size?3000:2000;
-  el('fee1').textContent=el('fee2').textContent='+'+money(extra);
-  el('description').textContent=(size?'A1':'A2')+' · '+['Unframed','Natural oak frame','Black frame'][frame];
-  el('unit').textContent=el('sub').textContent=el('total').textContent=money((size?4999:3499)+(frame?extra:0));
- };
- el('configuration').onchange();
- el('stripeTest').onclick=()=>location.assign(links[3*selected('Size')+selected('Frame')]);
-}
-</script></html>
+<div class="details"><section id="guest">
+<h2>Example delivery</h2>
+<p>Try the order review with these sample details. You don’t need to enter personal information.</p>
+<address class="example" id="example">Alex Example<br>alex@example.com<br>1 Sample Street<br>Example Town<br>United Kingdom</address>
+<p><a href="privacy.html">Privacy policy</a></p>
+<button type="button" class="cta" id="reviewButton" disabled>Review example order →</button>
+<noscript>Enable JavaScript to try the preview. Ordering is closed.</noscript></section>
+<section id="review" hidden><div class="line"><h2 tabindex="-1" id="heading">Review order</h2><button class="edit" id="edit">Back to preview</button></div><p id="spec"></p><address id="summary"></address><hr><h3>Payment</h3><p>Payment is unavailable during this preview. No order has been placed.</p><button class="cta" id="reset">Reset preview</button></section></div>
+</main><footer><span>© The Map Drawer</span><a rel="noopener noreferrer" href="https://www.instagram.com/the_map_drawer/">Instagram ↗</a><a href="help.html">Help & sizes</a> <a href="delivery.html">Delivery & returns</a> <a href="help.html#access">Accessibility</a> <a href="help.html#contact">Contact</a> <a href="privacy.html">Privacy policy</a> <a href="cookies.html">Cookies & preferences</a> <a href="terms.html">Terms of use</a></footer>
+<template id="sandbox"><h2>Test your checkout</h2><p>Choose a size and frame here. Select your island, paper finish and quantity on Stripe. UK addresses only. Delivery charges are excluded from this test.</p><button type="button" class="cta" id="stripeTest">Continue to Stripe test</button></template>
+<script src="checkout.js?v=790391d2dd3eb2b0" integrity="sha384-eQOR0t0+srCduuYYwiZKpPNN4HRvdn/UDceGw1fxYpwsH1a0uvc4stE2LOj7EPA1"></script></body></html>

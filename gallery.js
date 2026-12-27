@@ -1,3 +1,4 @@
+'use strict';
 const byId = id => document.getElementById(id);
 const tiles = [...document.querySelectorAll('.tile')];
 const tabs = [...document.querySelectorAll('.tabs a')];
@@ -40,7 +41,10 @@ const params = new URLSearchParams(location.search);
 const maps = tiles.filter(tile => tile.dataset.group === 'isles');
 const match = key => maps.find(tile => tile.dataset.key === key);
 const shared = match(params.get('map'));
-if (shared) location.replace(shared.href);
+if (shared) {
+  const target = new URL(shared.href);
+  if (target.origin === location.origin && target.pathname.startsWith(new URL('./maps/',location.href).pathname)) location.replace(target.href);
+}
 const remember = byId('remember');
 const choice = byId('choice');
 const storageKey = 'akm-room-island';
