@@ -5,12 +5,12 @@
 <!-- /protection -->
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Checkout preview | The Map Drawer</title>
-<link rel="stylesheet" href="checkout.css?v=2d2669a2ade40502" integrity="sha384-LSZpoq3kBQKBHRxpBplIq2yD4WGCQ0NxnM1DSoQqljVsVnR4frtsIXMCo8uyOBck"></head><body>
-<header><a class="brand" href="./"><span><img src="mark.webp" alt=""></span>The Map Drawer</a><a href="./#islands">← All prints</a></header>
-<main>
-<div class="intro"><div class="tag">Guest checkout · Preview</div><h1>Checkout</h1><p class="note">This demonstration uses a fictional customer. Orders and payments are closed while the prints are in development.</p></div>
-<aside><h2>Your print</h2>
-<div class="product"><img class="print" id="art" alt="Selected island print" width="800" src="maps/artwork/isle-of-skye.png"><div>
+<link rel="stylesheet" href="checkout.css?v=b5dd30bb34a5f614" integrity="sha384-td0wuzSl9hQO5UyyesQZnPwV1AIyw78LmF/ngBAxL7+O08QK2LaCqup6uxDhuZIt"><script defer src="checkout.js?v=2a7cae95ab991d93" integrity="sha384-KnyulauZHZNTCjPrxdEBRPskaw3HaEC3UT/S5MqGn6hzTaOeUV2eBhwloe7YbXEo"></script></head><body>
+<a class="skip" href="#main">Skip to preview</a><header><a class="brand" href="./"><span><img width="1536" height="1536" decoding="async" src="mark.webp" alt=""></span>The Map Drawer</a><a href="./#islands">← All prints</a></header>
+<main id="main">
+<div class="intro"><div class="tag">Guest checkout · Preview</div><h1>Print preview</h1><p class="note">All prices are examples in GBP and exclude delivery. You cannot order or pay here. The customer and address are fictional.</p></div>
+<aside hidden id="options"><h2>Your print</h2>
+<div class="product"><img class="print" height="1050" loading="lazy" id="art" alt="Selected island print" width="800" src="maps/artwork/isle-of-skye.png"><div>
 <label>Island<select id="island"><option value="isle-of-skye">Isle of Skye</option><option value="isle-of-arran">Isle of Arran</option><option value="lewis-and-harris">Lewis and Harris</option><option value="orkney">Orkney</option><option value="isle-of-islay">Isle of Islay</option><option value="shetland">Shetland</option></select></label>
 <small id="description"></small><b id="unit"></b></div></div>
 <div id="configuration">
@@ -20,8 +20,8 @@
 </div><small>Preview prices only. Both finishes cost the same.</small>
 <div class="line">Quantity <div class="qty"><button id="minus" aria-label="Decrease quantity">−</button><output id="count">1</output><button id="plus" aria-label="Increase quantity">+</button></div></div>
 <hr><div class="line">Prints <span id="sub"></span></div><div class="line">UK delivery <span>To be confirmed</span></div><hr>
-<div class="line"><h3>Subtotal</h3><strong id="total" aria-live="polite"></strong></div><small>GBP · Excludes delivery</small></aside>
-<div class="details"><section id="guest">
+<div class="line"><h3>Example subtotal</h3><strong id="total" aria-live="polite"></strong></div><small>GBP · Excludes delivery</small></aside>
+<p id="no-script">Interactive options need JavaScript. <a href="help.html#sizes">See A1 and A2 dimensions</a> or <a href="./#collection">browse the catalogue</a>.</p><div class="details" hidden><section id="guest">
 <h2>Example delivery</h2>
 <p>Try the order review with these sample details. You don’t need to enter personal information.</p>
 <address class="example" id="example">Alex Example<br>alex@example.com<br>1 Sample Street<br>Example Town<br>United Kingdom</address>
@@ -29,6 +29,6 @@
 <button type="button" class="cta" id="reviewButton" disabled>Review example order →</button>
 <noscript>Enable JavaScript to try the preview. Ordering is closed.</noscript></section>
 <section id="review" hidden><div class="line"><h2 tabindex="-1" id="heading">Review order</h2><button class="edit" id="edit">Back to preview</button></div><p id="spec"></p><address id="summary"></address><hr><h3>Payment</h3><p>Payment is unavailable during this preview. No order has been placed.</p><button class="cta" id="reset">Reset preview</button></section></div>
-</main><footer><span>© The Map Drawer</span><a rel="noopener noreferrer" href="https://www.instagram.com/the_map_drawer/">Instagram ↗</a><a href="help.html">Help & sizes</a> <a href="delivery.html">Delivery & returns</a> <a href="help.html#access">Accessibility</a> <a href="help.html#contact">Contact</a> <a href="privacy.html">Privacy policy</a> <a href="cookies.html">Cookies & preferences</a> <a href="terms.html">Terms of use</a></footer>
-<template id="sandbox"><h2>Test your checkout</h2><p>Choose a size and frame here. Select your island, paper finish and quantity on Stripe. UK addresses only. Delivery charges are excluded from this test.</p><button type="button" class="cta" id="stripeTest">Continue to Stripe test</button></template>
-<script src="checkout.js?v=790391d2dd3eb2b0" integrity="sha384-eQOR0t0+srCduuYYwiZKpPNN4HRvdn/UDceGw1fxYpwsH1a0uvc4stE2LOj7EPA1"></script></body></html>
+</main><footer><span>© The Map Drawer</span><a rel="noopener noreferrer" href="https://www.instagram.com/the_map_drawer/">Instagram ↗</a><a href="help.html">Help & sizes</a> <a href="delivery.html">Delivery & returns</a> <a href="help.html#access">Accessibility</a> <a href="help.html#contact">Contact</a> <a href="privacy.html">Privacy policy</a> <a href="privacy.html#complaints">Complaints</a> <a href="cookies.html">Cookies & preferences</a> <a href="terms.html">Terms of use</a></footer>
+<template id="sandbox"><h2>Test your checkout</h2><p>Choose a size and frame here. Select your island, paper finish and quantity on Stripe. UK addresses only. No orders or payments are taken. Use fictional information only. See <a href="privacy.html">how the Stripe test works</a>.</p><button type="button" class="cta" id="stripeTest">Continue to Stripe test</button></template>
+</body></html>

@@ -8,3 +8,10 @@ footer a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid cu
 footer{gap:14px}
 .example{border-left:3px solid #b4c6bc;padding-left:1rem;margin:1.5rem 0}
 [hidden]{display:none!important}
+
+.brand img{height:auto}
+.skip{position:absolute;left:1rem;top:-10rem;padding:1rem;background:white}
+.skip:focus{top:1rem;z-index:2}
+main>*,.line>*,.options>*{min-width:0}
+.line{flex-wrap:wrap}
+@media(max-width:480px){header,.product{flex-wrap:wrap}.example{overflow-wrap:anywhere}.line h3{font-size:1.45rem}.brand{font-size:21px}}

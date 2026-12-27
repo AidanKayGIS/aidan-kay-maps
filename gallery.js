@@ -5,22 +5,30 @@ const tabs = [...document.querySelectorAll('.tabs a')];
 const search = document.querySelector('input[type=search]');
 const collection = byId('collection');
 const groups = {'#national-parks':'parks','#islands':'isles'};
+const normalise = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const entries = tiles.map(tile => ({
+  tile, group:tile.dataset.group,
+  words:normalise(tile.dataset.tags+' '+tile.querySelector('h3').textContent)
+}));
 function filter() {
   const hash = location.hash;
   const group = groups[hash];
   const searching = hash === '#search';
   byId('lookup').hidden = !searching;
   if (!searching) search.value = '';
-  const term = search.value.trim().toLowerCase();
+  const term = normalise(search.value);
   tabs.forEach(link => {
     if (!searching && link.hash === (group ? hash : '#collection')) link.setAttribute('aria-current','true');
     else link.removeAttribute('aria-current');
   });
-  for (const tile of tiles) {
-    tile.hidden = group ? !tile.dataset.group.split(' ').includes(group) :
-      !(tile.dataset.tags+' '+tile.textContent).toLowerCase().includes(term);
+  let count=0;
+  for (const item of entries) {
+    const visible = group ? item.group===group : item.words.includes(term);
+    if (item.tile.hidden === visible) item.tile.hidden = !visible;
+    if (visible) count++;
   }
-  byId('empty').hidden = tiles.some(tile => !tile.hidden);
+  byId('empty').hidden = count>0;
+  byId('result-count').textContent = searching && term && count ? count+(count===1?' result':' results') : '';
 }
 function navigate() {
   filter();
@@ -28,6 +36,13 @@ function navigate() {
   if (groups[location.hash] || ['#search','#collection'].includes(location.hash)) collection.scrollIntoView();
 }
 search.oninput = filter;
+search.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){
+    event.preventDefault();
+    location.hash='collection';
+    tabs[0].focus({preventScroll:true});
+  }
+});
 window.addEventListener('hashchange',navigate);
 document.querySelectorAll('a[href*="#"]').forEach(link => {
   link.addEventListener('click',event => {
@@ -54,11 +69,12 @@ let current = match(params.get('wall')) || saved || maps[0];
 remember.checked = !!saved && current === saved;
 function save() {
   try {
+    byId('storage-feedback').textContent='';
     if (remember.checked) localStorage.setItem(storageKey,current.dataset.key);
     else localStorage.removeItem(storageKey);
   } catch {
     remember.checked=false;
-    remember.parentElement.append(' Storage unavailable.');
+    byId('storage-feedback').textContent='Storage is unavailable. You can still browse every print.';
   }
 }
 function syncChoice(){
@@ -67,17 +83,15 @@ function syncChoice(){
 }
 window.addEventListener('pageshow',syncChoice);
 window.addEventListener('storage',syncChoice);
-const preview = document.createElement('a');
-preview.textContent = 'Preview checkout →';
-choice.parentElement.closest('section').append(preview);
+const preview = byId('preview');
+const wallImage=byId('frame').querySelector('img');
 function display(tile) {
   current = tile;
   preview.href = './checkout.html?print='+tile.href.split('/').filter(Boolean).pop();
   const frame = byId('frame');
-  const art = tile.querySelector('.mount').firstElementChild.cloneNode(true);
-  const image = art.querySelector('img') || art;
-  image.loading = 'eager';
-  frame.replaceChildren(art);
+  const image = tile.querySelector('.mount img');
+  if (wallImage.src !== image.src) wallImage.src = image.src;
+  wallImage.alt = image.alt;
   frame.href = byId('caption').href = tile.href;
   byId('caption').textContent = tile.querySelector('h3').textContent+' ↗';
   choice.value = tile.dataset.key;
@@ -85,7 +99,10 @@ function display(tile) {
 function change(tile) {
   display(tile);
   if (remember.checked) save(); else syncChoice();
-  if (params.has('wall')) history.replaceState(null,'',location.pathname+location.hash);
+  if (params.has('wall')) {
+    params.delete('wall');
+    try {history.replaceState(null,'',location.pathname+location.hash);} catch {}
+  }
 }
 remember.onchange=save;
 choice.onchange=()=>change(match(choice.value));
@@ -93,4 +110,5 @@ for (const [id,step] of [['prev',-1],['next',1]]) {
   byId(id).onclick=()=>change(maps[(maps.indexOf(current)+step+maps.length)%maps.length]);
 }
 display(current);
+document.documentElement.classList.add('ready');
 navigate();

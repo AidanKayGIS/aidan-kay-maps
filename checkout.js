@@ -26,7 +26,9 @@ function refresh(){
  el('unit').textContent=money(price)+' each';
  el('art').dataset.frame=frame;
  el('spec').textContent=quantity+' × '+island.selectedOptions[0].text+' · '+description+' · '+money(price*quantity)+' before delivery';
- el('art').src='maps/artwork/'+island.value+'.png';
+ const imagePath='maps/artwork/'+island.value+'.png';
+ if (el('art').getAttribute('src')!==imagePath) el('art').src=imagePath;
+ el('art').alt=island.selectedOptions[0].text+' print preview';
  el('count').textContent=quantity;
  el('minus').disabled=quantity<=1;
  el('plus').disabled=quantity>=99;
@@ -74,4 +76,7 @@ if(new URLSearchParams(location.search).get('stripe')==='test'){
  };
 }
 
+el('options').hidden=false;
+document.querySelector('.details').hidden=false;
+el('no-script').hidden=true;
 }

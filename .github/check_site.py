@@ -43,7 +43,7 @@ def secure(html):
         sri = base64.b64encode(digest.digest()).decode()
         src = src.split('?')[0]+'?v='+digest.hexdigest()[:16]
         return f'<{tag} {key}="{src}" integrity="sha384-{sri}">'
-    html = re.sub(r'<(script|link) (src|rel="stylesheet" href)="([^"]+)"(?: integrity="[^"]+")?>', pin, html)
+    html = re.sub(r'<(script|link) (defer src|rel="stylesheet" href)="([^"]+)"(?: integrity="[^"]+")?>', pin, html)
     none = "'none'"
     policy = (f"default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; "
               f"frame-src 'none'; connect-src 'none'; worker-src 'none'; "

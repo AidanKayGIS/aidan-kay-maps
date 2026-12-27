@@ -161,3 +161,17 @@ select,input[type=search]{font-size:16px;padding:10px;border:1px solid #84958e;b
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{.mast,.end,.guide nav,.skip-link,.guide button{display:none}.guide{display:block;padding:0}.guide section{break-inside:avoid}body{background:white}}
 .directory .social{display:inline-block;font-size:1rem;margin-top:.5rem}
+
+.identity img,.mount img{height:auto}
+#storage-note{max-width:33ch;line-height:1.4}
+#storage-feedback:empty,#result-count:empty,.ready .fallback{display:none}
+html:not(.ready) .hero .controls button,html:not(.ready) .catalog .tabs,html:not(.ready) .prefs> :not(a){display:none}
+html:not(.ready):has(.catalog) .mast :is(.find,a[href="#islands"],a[href="#national-parks"],a[href="./#islands"],a[href="./#national-parks"]){display:none}
+.fallback{padding-block:1rem}
+#lookup label,.guide article,.guide nav{min-width:0;max-width:100%}
+#lookup input{max-width:100%}
+.guide li+li{margin-top:.7em}
+.guide .stand a,.guide article a{overflow-wrap:anywhere}
+.controls{background:linear-gradient(transparent,#160e06ce 70%)}
+#frame:focus-visible,.controls :focus-visible{outline:3px solid white;outline-offset:2px;box-shadow:0 0 0 6px #003927}
+@media(max-width:420px){.mast .bar{justify-content:space-between}.mast .identity{font-size:clamp(19px,6.3vw,25px)}.mast .find{position:static}.mast nav a{padding-block:.45rem}.controls button{width:36px;height:36px;margin-left:4px}.guide{padding-inline:5vw}.guide h1{font-size:2.45rem}.directory .identity{white-space:normal}}

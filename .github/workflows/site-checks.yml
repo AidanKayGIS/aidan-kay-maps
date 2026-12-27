@@ -16,6 +16,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -I .github/check_site.py
+      - run: python3 -I .github/check_catalogue.py
       - run: |
           node --check gallery.js
           node --check preference.js

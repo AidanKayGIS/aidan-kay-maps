@@ -9,7 +9,7 @@ for (const test of [false,true]) {
     if(!els.has(id)) els.set(id,{
       options:[{value:'isle-of-skye'},{value:'orkney'}],
       selectedOptions:[{text:'Orkney'}], dataset:{}, parentElement:{remove(){}},
-      remove(){},closest(){return this},focus(){},click(){this.onclick()},
+      getAttribute(key){return this[key]},remove(){},closest(){return this},focus(){},click(){this.onclick()},
       content:{cloneNode(){return {}}},childNodes:[],replaceChildren(){}
     });
     return els.get(id);
