@@ -4,12 +4,12 @@
 <meta name="referrer" content="no-referrer">
 <!-- /protection -->
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Checkout preview | The Map Drawer</title>
-<link rel="stylesheet" href="checkout.css?v=40f4af4de3607c1e" integrity="sha384-mv4kL1qjapJvsqZTTzCzOobnOz5D4GLYaTJgkdiqtU4FzP9rbJI//thW2xNwQSr4"><script defer src="checkout.js?v=a5f14604f3e950e4" integrity="sha384-Z4MkHpED2CSwDS2Czbqmanhrcb/4X2CHoQQ+bq7HSyemmsYiRhYxqJy9+dYv/K/d"></script></head><body>
+<title>Print options | The Map Drawer</title>
+<link rel="stylesheet" href="checkout.css?v=622c4cd8b40eade9" integrity="sha384-YixM2LQOremL/W64YL4BZc1eiDpdRhf/MnxOMBegkdM1wARuq0VQxaw/eBYZOv6N"><script defer src="checkout.js?v=7f095538875b1e05" integrity="sha384-fwlVOIdbHgVYyA1FfXcx9RCiBOfHEgqxEpk+TlvtykpEV4k6I5FbBj2ua+kXIqhM"></script></head><body>
 <a class="skip" href="#main">Skip to preview</a><header><a class="brand" href="./?v=2"><span><img width="1536" height="1536" decoding="async" src="mark.webp" alt=""></span>The Map Drawer</a><a href="./?v=2#collection">← All prints</a></header>
 <main id="main">
-<div class="intro"><div class="tag">Guest checkout · Preview</div><h1 id="title">Print preview</h1><p class="note">Example prices only. Orders and payments are closed.</p><div id="visual" hidden><img class="print" height="1050" fetchpriority="high" id="art" alt="Selected island print" width="800" src="maps/artwork/isle-of-skye.png"><a id="study" href="maps/isle-of-skye/">About this map</a> · <a href="help.html#sizes">Size guide</a></div></div>
-<p id="no-script">Interactive options need JavaScript. <a href="help.html#sizes">See A1 and A2 dimensions</a> or <a href="./?v=2#collection">browse the catalogue</a>.</p><aside hidden id="options"><h2>Your print</h2>
+<div class="intro"><div class="tag">Print preview</div><h1 id="title">Print preview</h1><p class="note">Orders are closed. Compare example prices or ask Aidan about this print.</p><div id="visual" hidden><a id="detail" href="maps/artwork/isle-of-skye.png" aria-label="Open full-size artwork" target="_blank" rel="noopener"><img class="print" height="1050" fetchpriority="high" id="art" alt="Selected island print" width="800" src="maps/artwork/isle-of-skye.png"></a><a id="study" href="maps/isle-of-skye/">About this map</a> · <a href="help.html#sizes">Size guide</a></div></div>
+<p id="no-script">Interactive options need JavaScript. <a href="help.html#sizes">See A1 and A2 dimensions</a> or <a href="./?v=2#collection">browse the catalogue</a>. <a href="help.html#contact">Ask about a print</a>.</p><aside hidden id="options"><h2>Your print</h2>
 <div class="product"><div>
 <label>Island<select id="island"><option value="isle-of-skye">Isle of Skye</option><option value="isle-of-arran">Isle of Arran</option><option value="lewis-and-harris">Lewis and Harris</option><option value="orkney">Orkney</option><option value="isle-of-islay">Isle of Islay</option><option value="shetland">Shetland</option></select></label>
 <small id="description"></small><b id="unit"></b></div></div>
@@ -20,11 +20,11 @@
 </div><small>Both finishes cost the same.</small>
 <div class="line">Quantity <div class="qty"><button id="minus" aria-label="Decrease quantity">−</button><output id="count">1</output><button id="plus" aria-label="Increase quantity">+</button></div></div>
 <span hidden id="sub"></span><hr>
-<div class="line"><h3>Example subtotal</h3><strong id="total" aria-live="polite"></strong></div><small>GBP · Excludes delivery</small>
-<div class="details" hidden><section id="guest">
-<button type="button" class="cta" id="reviewButton" disabled>Review print →</button>
-<noscript>Enable JavaScript to try the preview. Ordering is closed.</noscript></section>
-<section id="review" hidden><div class="line"><h2 tabindex="-1" id="heading">Your selection</h2><button class="edit" id="edit">Edit print</button></div><p id="spec"></p><hr><h3>Payment</h3><p>Payment is unavailable during this preview. No order has been placed.</p><button class="cta" id="reset">Reset preview</button></section></div>
+<div class="line"><h3>Example subtotal</h3><strong id="total" aria-live="polite"></strong></div><small>GBP · Excludes delivery · <a href="delivery.html">Delivery &amp; returns</a></small>
+<div class="details" hidden><p id="spec"></p>
+<a class="cta" id="ask" href="mailto:themapdrawerofficial@gmail.com">Ask Aidan about this print ↗</a>
+<small>Opens your email app with your selection. Send it when you’re ready. No order is placed.</small>
+<details><summary>Prefer webmail?</summary>Copy your selection above and email <strong>themapdrawerofficial@gmail.com</strong>.</details></div>
 </aside></main><footer><span>© The Map Drawer</span><a rel="noopener noreferrer" href="https://www.instagram.com/the_map_drawer/">Instagram ↗</a><a href="help.html">Help & sizes</a> <a href="delivery.html">Delivery & returns</a> <a href="help.html#access">Accessibility</a> <a href="help.html#contact">Contact</a> <a href="privacy.html">Privacy policy</a> <a href="privacy.html#complaints">Complaints</a> <a href="cookies.html">Cookies & preferences</a> <a href="terms.html">Terms of use</a></footer>
 <template id="sandbox"><h2>Test your checkout</h2><p>Choose a size and frame here. Select your island, paper finish and quantity on Stripe. UK addresses only. No orders or payments are taken. Use fictional information only. See <a href="privacy.html">how the Stripe test works</a>.</p><button type="button" class="cta" id="stripeTest">Continue to Stripe test</button></template>
 </body></html>

@@ -25,9 +25,15 @@ h1{font-size:clamp(32px,3.5vw,48px)}
 .product{display:block;margin:12px 0}
 .product select{background:white}
 .details{margin-top:10px}
-#review{border-top:1px solid #b8c6ba;margin-top:20px;padding-top:12px}
-#review h2{margin:0}
-#heading:focus{outline-offset:3px}
+#ask{display:block;text-align:center;border-radius:5px;text-decoration:none;margin-bottom:10px}
+#ask:hover{background:#095741;text-decoration:underline}
+#ask:focus-visible{outline-color:#be4817}
+.details details{font-size:14px;overflow-wrap:anywhere}
+.details summary{padding:12px 0;cursor:pointer;text-decoration:underline}
+#spec{margin-bottom:8px;font-size:14px}
+#detail{display:block;cursor:zoom-in}
+.options span{min-height:44px}
+@media(max-width:420px){.options span{font-size:13px}.options small{font-size:11px}}
 @media(max-width:760px){
 .intro{position:static;margin-bottom:18px}
 #art{width:min(46%,180px);margin:12px auto}

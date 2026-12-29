@@ -16,17 +16,18 @@ function filter() {
   const searching = hash === '#search';
   byId('lookup').hidden = !searching;
   if (!searching) search.value = '';
-  const term = normalise(search.value);
+  const term = normalise(search.value).replace(/\b(snowdonia)\b/g,'eryri');
   tabs.forEach(link => {
     if (!searching && link.hash === (group ? hash : '#collection')) link.setAttribute('aria-current','true');
     else link.removeAttribute('aria-current');
   });
   let count=0;
   for (const item of entries) {
-    const visible = group ? item.group===group : item.words.includes(term);
+    const visible = group ? item.group===group : term.split(/\s+/).every(word => item.words.includes(word));
     if (item.tile.hidden === visible) item.tile.hidden = !visible;
     if (visible) count++;
   }
+  byId('pricing').hidden = !entries.some(item => item.group === 'isles' && !item.tile.hidden);
   byId('empty').hidden = count>0;
   byId('result-count').textContent = searching && term ? (count ? count+(count===1?' result':' results') : 'No prints match your search. Try another place.') : '';
 }

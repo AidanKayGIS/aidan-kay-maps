@@ -9,7 +9,7 @@ if (window.top !== window.self) {
   direct.textContent = 'Open the checkout preview on The Map Drawer';
   document.body.replaceChildren(direct);
 } else {
-const el=id=>document.getElementById(id), island=el('island'), form=el('guest');
+const el=id=>document.getElementById(id), island=el('island');
 let quantity=1;
 const key=new URLSearchParams(location.search).get('print');
 if([...island.options].some(o=>o.value===key)) island.value=key;
@@ -25,8 +25,13 @@ function refresh(){
  el('description').textContent=description;
  el('unit').textContent=money(price)+' each';
  el('art').dataset.frame=frame;
- el('spec').textContent=quantity+' × '+island.selectedOptions[0].text+' · '+description+' · '+money(price*quantity)+' before delivery';
+ const summary=quantity+' × '+island.selectedOptions[0].text+' · '+description;
+ el('spec').textContent=summary;
+ const subject='Print enquiry: '+island.selectedOptions[0].text;
+ const body='Hi Aidan,\r\n\r\nCould you tell me if you plan to offer this print and what delivery might cost?\r\n\r\n'+summary+'\r\n\r\nThanks!';
+ el('ask').href='mailto:themapdrawerofficial@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
  const imagePath='maps/artwork/'+island.value+'.png';
+ el('detail').href=imagePath;
  if (el('art').getAttribute('src')!==imagePath) el('art').src=imagePath;
  el('title').textContent=island.selectedOptions[0].text+' map print';
  el('study').href='maps/'+island.value+'/';
@@ -46,13 +51,6 @@ island.onchange=()=>{
 el('plus').onclick=()=>{quantity=Math.min(99,quantity+1);refresh()};
 el('minus').onclick=()=>{quantity=Math.max(1,quantity-1);refresh()};
 refresh();
-el('reviewButton').disabled=false;
-el('reviewButton').onclick=()=>{
- form.hidden=true;el('review').hidden=false;el('heading').focus();
-};
-el('edit').onclick=()=>{form.hidden=false;el('review').hidden=true;el('reviewButton').focus()};
-el('reset').onclick=()=>{document.querySelectorAll("#configuration input").forEach(input=>input.checked=input.defaultChecked);quantity=1;refresh();el('edit').click()};
-
 // Only expose the rehearsal via the explicit test URL.
 if(new URLSearchParams(location.search).get('stripe')==='test'){
  const links=[
@@ -68,7 +66,7 @@ if(new URLSearchParams(location.search).get('stripe')==='test'){
  document.querySelector('.details').replaceChildren(el('sandbox').content.cloneNode(true));
  document.querySelector('.qty').parentElement.remove();
  island.parentElement.remove();
- el('art').remove();
+ el('detail').remove();
  el('study').remove();
  el('title').textContent='Test checkout';
  document.querySelector('[name=Finish]').closest('fieldset').remove();
