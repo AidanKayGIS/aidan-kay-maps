@@ -6,7 +6,7 @@ if (window.top !== window.self) {
   direct.href = location.href;
   direct.target = '_blank';
   direct.rel = 'noopener noreferrer';
-  direct.textContent = 'Open the checkout preview on The Map Drawer';
+  direct.textContent = 'Open the checkout on The Map Drawer';
   document.body.replaceChildren(direct);
 } else {
 const el=id=>document.getElementById(id), island=el('island');
@@ -27,19 +27,15 @@ function refresh(){
  el('art').dataset.frame=frame;
  const summary=quantity+' × '+island.selectedOptions[0].text+' · '+description;
  el('spec').textContent=summary;
- const subject='Print enquiry: '+island.selectedOptions[0].text;
- const body='Hi Aidan,\r\n\r\nCould you tell me if you plan to offer this print and what delivery might cost?\r\n\r\n'+summary+'\r\n\r\nThanks!';
- el('ask').href='mailto:themapdrawerofficial@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ const links=["https://buy.stripe.com/9B628j4aw6R56CsehMgYU06","https://buy.stripe.com/14AcMXcH25N1bWM8XsgYU07","https://buy.stripe.com/fZu14fayUcbp1i81v0gYU0b","https://buy.stripe.com/8x28wH9uQfnBd0Q2z4gYU0a","https://buy.stripe.com/5kQ28jePaa3h8KA1v0gYU08","https://buy.stripe.com/5kQeV50Yk8Zde4U6PkgYU09"];
+ el('ask').href=links[3*size+frame];
  const imagePath='maps/artwork/'+island.value+'.png';
  el('detail').href=imagePath;
  if (el('art').getAttribute('src')!==imagePath) el('art').src=imagePath;
  el('title').textContent=island.selectedOptions[0].text+' map print';
  el('study').href='maps/'+island.value+'/';
  el('art').alt=island.selectedOptions[0].text+' print preview';
- el('count').textContent=quantity;
- el('minus').disabled=quantity<=1;
- el('plus').disabled=quantity>=99;
- el('sub').textContent=el('total').textContent=money(price*quantity);
+ el('total').textContent=money(price+500);
 }
 island.onchange=()=>{
  refresh();
@@ -48,41 +44,7 @@ island.onchange=()=>{
  try { history.replaceState(history.state,'',url.href); }
  catch { /* The controls still work when history changes are restricted. */ }
 };
-el('plus').onclick=()=>{quantity=Math.min(99,quantity+1);refresh()};
-el('minus').onclick=()=>{quantity=Math.max(1,quantity-1);refresh()};
 refresh();
-// Only expose the rehearsal via the explicit test URL.
-if(new URLSearchParams(location.search).get('stripe')==='test'){
- const links=[
-  "https://buy.stripe.com/test_5kQdR1cAn4Wg0PM7SIco000",
-  "https://buy.stripe.com/test_6oU5kv7g34Wg5620qgco001",
-  "https://buy.stripe.com/test_5kQ28jcAn74o6a6dd2co004",
-  "https://buy.stripe.com/test_8x2aEP43R74o5624Gwco002",
-  "https://buy.stripe.com/test_8x2aEP9ob0G08ie3Csco003",
-  "https://buy.stripe.com/test_5kQeV5gQD74o6a64Gwco005"
-];
- document.querySelector('.tag').textContent='Stripe sandbox · Test only';
- document.querySelector('.note').textContent='Use fictional details and a Stripe test card. No charge or dispatch.';
- document.querySelector('.details').replaceChildren(el('sandbox').content.cloneNode(true));
- document.querySelector('.qty').parentElement.remove();
- island.parentElement.remove();
- el('detail').remove();
- el('study').remove();
- el('title').textContent='Test checkout';
- document.querySelector('[name=Finish]').closest('fieldset').remove();
- el('configuration').onchange=()=>{
-  const size=selected('Size'),frame=selected('Frame'),extra=size?3000:2000;
-  el('fee1').textContent=el('fee2').textContent='+'+money(extra);
-  el('description').textContent=(size?'A1':'A2')+' · '+['Unframed','Natural oak frame','Black frame'][frame];
-  el('unit').textContent=el('sub').textContent=el('total').textContent=money((size?4999:3499)+(frame?extra:0));
- };
- el('configuration').onchange();
- el('stripeTest').onclick=()=>{
-  const destination=links[3*selected('Size')+selected('Frame')];
-  if(destination && /^https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]+$/.test(destination)) location.assign(destination);
- };
-}
-
 el('visual').hidden=false;
 el('options').hidden=false;
 document.querySelector('.details').hidden=false;
