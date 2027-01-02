@@ -22,7 +22,6 @@ function refresh(){
  const description=[size?'A1':'A2','Unframed','270 gsm satin'].join(' · ');
  el('description').textContent=description;
  el('unit').textContent=money(price)+' each';
- el('art').dataset.frame='0';
  const summary=quantity+' × '+island.selectedOptions[0].text+' · '+description;
  el('spec').textContent=summary;
  const imagePath='maps/artwork/'+island.value+'.png';
