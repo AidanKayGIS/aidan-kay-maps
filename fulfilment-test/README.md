@@ -6,4 +6,4 @@ Use Cloudflare encrypted secrets for ADMIN_TOKEN (random bearer token), STRIPE_K
 
 From a private admin client POST JSON {"map":"isle-of-skye","size":"a2"} to /checkout with Authorization Bearer ADMIN_TOKEN. Open the returned Stripe URL and use synthetic UK shipping details and a test card. Check Stripe delivery and the matching external_id in Zela test orders. Repeat for A1. Replaying the event should return the same order. A 422 requires manual review, a 502 requires checking the Zela order before retry. Monitor status in Zela after processing. No automated dispatch emails or production mode.
 
-One unframed satin map per session, £34.99 A2 or £49.99 A1 plus £5 UK shipping. Existing public checkout is separate and must not be used for this test. Never embed the admin token in the frontend.
+One unframed satin map per session, £34.99 A2 or £49.99 A1 including tracked UK shipping. Existing public checkout is separate and must not be used for this test. Never embed the admin token in the frontend.

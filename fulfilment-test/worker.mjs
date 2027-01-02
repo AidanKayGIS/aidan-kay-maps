@@ -39,7 +39,7 @@ export default {
           'line_items[0][price_data][product_data][name]':map+' '+size.toUpperCase()+' unframed satin',
           'shipping_options[0][shipping_rate_data][type]':'fixed_amount',
           'shipping_options[0][shipping_rate_data][fixed_amount][currency]':'gbp',
-          'shipping_options[0][shipping_rate_data][fixed_amount][amount]':'500',
+          'shipping_options[0][shipping_rate_data][fixed_amount][amount]':'0',
           'shipping_options[0][shipping_rate_data][display_name]':'UK tracked'
         })
         const res = await fetch('https://api.stripe.com/v1/checkout/sessions',{
@@ -63,7 +63,7 @@ export default {
       if (s.livemode!==false || !/^cs_test_\w+$/.test(s.id) || s.mode!=='payment' ||
           sku!==map+'_'+size || !maps.includes(map) || !['a1','a2'].includes(size) ||
           !/^file_[\w-]+$/.test(file) || catalog[sku]!==file ||
-          s.currency!=='gbp' || s.amount_total!==prices[size]+500 ||
+          s.currency!=='gbp' || s.amount_total!==prices[size] ||
           a?.country!=='GB' || !shipping.name || !a.line1 || !a.city || !a.postal_code) return result(422)
       const order = {external_id:s.id,confirm:true,
         recipient:{name:shipping.name,address1:a.line1,address2:a.line2||undefined,

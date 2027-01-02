@@ -15,7 +15,7 @@ async function post(path,data,config=env,secret=env.SIGNING_SECRET){
   return (await worker.fetch(new Request('https://example.org/'+path,{method:'POST',body,
     headers:{authorization:'Bearer mock','stripe-signature':'t='+t+',v1='+sig}}),config)).status
 }
-for(const [map,size,total] of [['isle-of-skye','a2',3999],['orkney','a1',5499]]){
+for(const [map,size,total] of [['isle-of-skye','a2',3499],['orkney','a1',4999]]){
   assert.equal(await post('checkout',{map,size}),200)
   const form=calls.at(-1).body
   const metadata=Object.fromEntries(['studio','sku','file'].map(k=>[k,form.get('metadata['+k+']')]))
